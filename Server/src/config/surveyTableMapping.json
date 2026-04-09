@@ -1,0 +1,111 @@
+{
+  "surveyTableMapping": {
+    "10": {
+      "table": "waste",
+      "description": "Fire Kayıt Anketi",
+      "fieldMapping": {
+        "customerNameId": {
+          "questionId": 22,
+          "type": "option",
+          "description": "Müşteri Adı (Option tablosundan)"
+        },
+        "productCodeId": {
+          "questionId": 23,
+          "type": "option", 
+          "description": "Ürün Kodu (Option tablosundan)"
+        },
+        "wasteReasonId": {
+          "questionId": 24,
+          "type": "option",
+          "description": "Fire Nedeni (Option tablosundan)"
+        },
+        "wasteAmount": {
+          "questionId": 25,
+          "type": "numeric",
+          "description": "Fire Miktarı (Kullanıcı girişi)"
+        },
+        "wasteDate": {
+          "questionId": 26,
+          "type": "datetime",
+          "description": "Fire Tarihi (Kullanıcı girişi veya otomatik)"
+        },
+        "notes": {
+          "questionId": 27,
+          "type": "text",
+          "description": "Ek Notlar (İsteğe bağlı)"
+        }
+      }
+    },
+    "11": {
+      "table": "production",
+      "description": "Üretim Kayıt Anketi",
+      "fieldMapping": {
+        "productionDataId": {
+          "questionId": 28,
+          "type": "option",
+          "description": "Üretim Verisi (Option tablosundan)"
+        },
+        "workOrderNumber": {
+          "questionId": 29,
+          "type": "text",
+          "description": "İş Emri Numarası (Kullanıcı girişi)"
+        },
+        "productionQuantity": {
+          "questionId": 30,
+          "type": "numeric",
+          "description": "Üretim Adeti (Kullanıcı girişi)"
+        },
+        "notes": {
+          "questionId": 31,
+          "type": "text",
+          "description": "Ek Notlar (İsteğe bağlı)"
+        }
+      }
+    },
+    "12": {
+      "table": "defect",
+      "description": "Hata Takip Anketi",
+      "fieldMapping": {
+        "defectReasonId": {
+          "questionId": 32,
+          "type": "option",
+          "description": "Hata Nedeni (Option tablosundan)"
+        },
+        "defectNotificationTime": {
+          "questionId": 33,
+          "type": "datetime",
+          "description": "Hata Bildirim Saati"
+        },
+        "defectSolutionStartTime": {
+          "questionId": 34,
+          "type": "datetime",
+          "description": "Çözüm Başlama Saati (İsteğe bağlı)"
+        },
+        "defectCloseTime": {
+          "questionId": 35,
+          "type": "datetime", 
+          "description": "Hata Kapatma Saati (İsteğe bağlı)"
+        },
+        "defectTotalTime": {
+          "questionId": 5,
+          "type": "numeric",
+          "description": "Toplam Süre (Dakika, otomatik hesaplanan)"
+        },
+        "notes": {
+          "questionId": 36,
+          "type": "text",
+          "description": "Ek Notlar (İsteğe bağlı)"
+        }
+      }
+    }
+  },
+  "defaultBehavior": {
+    "table": "answer",
+    "description": "Eğer survey ID mapping'de yoksa normal Answer tablosuna kaydedilir"
+  },
+  "configuration": {
+    "version": "1.0",
+    "lastUpdated": "2024-01-15",
+    "description": "Survey ID'lerini özel tablolara yönlendiren mapping konfigürasyonu"
+  }
+} 

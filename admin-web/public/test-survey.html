@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 20px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow: auto;
+            max-height: 500px;
+        }
+        .result {
+            margin-top: 20px;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Survey API Test</h1>
+    <div>
+        <button id="test-api">Test Survey API (ID: 90)</button>
+        <button id="test-auth-api">Test with Auth Token</button>
+    </div>
+    
+    <div class="result">
+        <h2>Result:</h2>
+        <pre id="result">Click a button to test the API</pre>
+    </div>
+
+    <script>
+        document.getElementById('test-api').addEventListener('click', async function() {
+            try {
+                displayMessage('Fetching survey with ID 90...');
+                
+                const response = await fetch('http://localhost:3000/surveys/90');
+                const data = await response.json();
+                
+                displayMessage('Success! Survey data:', data);
+                
+                // Check for questions
+                if (data.questions && Array.isArray(data.questions)) {
+                    displayMessage(`Found ${data.questions.length} questions`);
+                    
+                    // Check first question's structure
+                    if (data.questions.length > 0) {
+                        const firstQuestion = data.questions[0];
+                        displayMessage('First question:', firstQuestion);
+                        
+                        // Check options
+                        if (firstQuestion.options && Array.isArray(firstQuestion.options)) {
+                            displayMessage(`First question has ${firstQuestion.options.length} options`);
+                        } else {
+                            displayMessage('First question has no options array', true);
+                        }
+                    }
+                } else {
+                    displayMessage('No questions found in survey data', true);
+                }
+            } catch (error) {
+                displayMessage(`Error: ${error.message}`, true);
+                console.error('API Error:', error);
+            }
+        });
+        
+        document.getElementById('test-auth-api').addEventListener('click', async function() {
+            try {
+                // Get token from localStorage
+                const userJson = localStorage.getItem('user');
+                if (!userJson) {
+                    displayMessage('No user found in localStorage. Please login first.', true);
+                    return;
+                }
+                
+                const user = JSON.parse(userJson);
+                if (!user.token) {
+                    displayMessage('No token found in user data', true);
+                    return;
+                }
+                
+                displayMessage(`Found authentication token: ${user.token.substring(0, 20)}...`);
+                displayMessage('Fetching survey with ID 90 using authentication...');
+                
+                const response = await fetch('http://localhost:3000/surveys/90', {
+                    headers: {
+                        'Authorization': `Bearer ${user.token}`
+                    }
+                });
+                
+                const data = await response.json();
+                displayMessage('Success! Survey data with auth:', data);
+                
+                // Check for questions
+                if (data.questions && Array.isArray(data.questions)) {
+                    displayMessage(`Found ${data.questions.length} questions with auth`);
+                } else {
+                    displayMessage('No questions found in authenticated survey data', true);
+                }
+            } catch (error) {
+                displayMessage(`Auth Error: ${error.message}`, true);
+                console.error('Auth API Error:', error);
+            }
+        });
+
+        function displayMessage(message, isError = false) {
+            const resultElem = document.getElementById('result');
+            
+            if (typeof message === 'object') {
+                // For objects, pretty print them
+                message = JSON.stringify(message, null, 2);
+            }
+            
+            if (isError) {
+                resultElem.innerHTML += `<div class="error">${message}</div>`;
+            } else {
+                resultElem.innerHTML += `<div>${message}</div>`;
+            }
+            
+            console.log(message);
+        }
+    </script>
+</body>
+</html> 

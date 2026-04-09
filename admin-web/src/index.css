@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #F8F9FC;
+  color: #2A2E48;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom scrollbar for light theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6E62E5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Remove outline on focused elements */
+* {
+  outline-color: #6E62E5;
+}
+
+/* Smooth transitions */
+button, a, .MuiButtonBase-root {
+  transition: all 0.2s ease-in-out !important;
+}
+
+/* Card hover effects */
+.MuiCard-root {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.MuiCard-root:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Fade in animation for page transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.MuiContainer-root, .MuiGrid-container, .MuiPaper-root {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Fix Chart.js tooltip z-index */
+.chartjs-tooltip {
+  z-index: 20 !important;
+}
+
+/* Override MUI defaults */
+.MuiInput-underline:before, .MuiInput-underline:after {
+  border-color: rgba(0, 0, 0, 0.15) !important; 
+}
+
+.MuiInput-underline:hover:not(.Mui-disabled):before {
+  border-color: #6E62E5 !important;
+}
+
+/* Border radius consistency */
+.MuiButton-root, .MuiTextField-root .MuiOutlinedInput-root, .MuiCard-root, .MuiPaper-root, .MuiDialog-paper {
+  border-radius: 10px !important;
+}
